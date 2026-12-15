@@ -1,4 +1,6 @@
-{% if page.layout == 'post' %}
+{% if page.masthead == false %}
+{% comment %} The page draws its own masthead (404.html). {% endcomment %}
+{% elsif page.layout == 'post' %}
 {% assign words = page.content | strip_html | number_of_words %}
 {% assign minutes = words | divided_by: 220 | plus: 1 | floor %}
 <header class="masthead masthead--post">

@@ -1,0 +1,49 @@
+---
+layout: default
+title: Page not found
+description: "This page doesn't exist on the blog."
+permalink: /404.html
+robots: noindex
+masthead: false
+---
+{% comment %}
+  GitHub Pages serves this for any missing address under /blog/, at any depth, with
+  status 404: every link and asset here must be absolute (relative_url already is).
+  The masthead reuses the blog home's design; the list reuses the feed rows.
+{% endcomment %}
+<header class="masthead">
+  <div class="container">
+    <p class="kicker enter" style="--d: 0">
+      <span class="kicker__accent">404</span>
+      <span class="dot" aria-hidden="true">&middot;</span>
+      <span>Page not found</span>
+    </p>
+    <h1 class="masthead__title">
+      <span class="enter" style="--d: 1">Nothing here</span>
+      <em class="enter" style="--d: 2">not even possibly.</em>
+    </h1>
+    <p class="masthead__lead enter" style="--d: 3">
+      The address may have a typo, or the post has moved. The latest ones are below.
+    </p>
+    <div class="masthead__actions enter" style="--d: 4">
+      <a class="link-arrow" href="{{ '/' | relative_url }}">
+        All posts
+        <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg>
+      </a>
+      <a class="link-arrow link-arrow--out" href="{{ site.home_url }}">
+        About me, on vitormach.dev
+        <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-out"></use></svg>
+      </a>
+    </div>
+  </div>
+</header>
+
+<section class="feed">
+  <div class="container">
+    <div class="entries">
+      {% for post in site.posts limit: 3 %}
+      {% include post.html post=post %}
+      {% endfor %}
+    </div>
+  </div>
+</section>

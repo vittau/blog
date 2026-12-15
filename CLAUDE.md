@@ -56,6 +56,8 @@ Validação visual sem navegador interativo: o Chrome headless já instalado ser
 
 **Comentários (Disqus).** Em `_layouts/post.html`, shortname `vitor-machados-blog`. O Disqus escolhe claro/escuro pela **cor de texto herdada** em `#disqus_thread` no momento do load; por isso o CSS fixa `#disqus_thread { color: var(--text) }` e `js/main.js` chama `DISQUS.reset({reload:true, config: window.disqus_config})` quando o tema muda. Não há como reestilizar o iframe vivo. Para funcionar, o admin do Disqus precisa estar com o Color Scheme em **"Auto"**.
 
+**Página 404.** `404.html` (`permalink: /404.html`, `robots: noindex`): o GitHub Pages a serve em qualquer endereço inexistente sob `/blog/`, em qualquer profundidade e com status 404. Sem ela, valia a página genérica do GitHub: um site de projeto não herda a 404 do repo `vittau.github.io`. Ela desenha o próprio cabeçalho no desenho do masthead da capa (`masthead: false` no front matter faz `_includes/masthead.html` não renderizar nada) e lista os três posts mais recentes com `_includes/post.html`. Links e assets dela precisam ser absolutos (`relative_url` já é).
+
 **Feed.** `feed.xml` (`layout: null`) publica os 10 posts mais recentes e é descoberto pelo `rel="alternate"` em `_includes/head.html`.
 
 **Analytics.** GA4 (`G-NSNV8ZR1NV`) inline em `_includes/head.html`.
