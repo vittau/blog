@@ -1,7 +1,9 @@
 @import "modules/archive/rules";
 @import "modules/post/rules";
 @import "modules/pagination/rules";
+@import "modules/lightbox/rules";
 
 @include blog-archive;
 @include blog-post;
 @include blog-pagination;
+@include blog-lightbox;

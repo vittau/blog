@@ -1,0 +1,138 @@
+// -----------------------------------------------------------------------------
+// Image viewer for post images (js/main.js), the same component as the photo
+// viewer on vitormach.dev: a full-screen modal <dialog> over a veil of the paper
+// itself (with the grain), the whole image in the centre and the caption below,
+// exactly as wide as the image. The image flies from the post to the centre in a
+// View Transition and back on close.
+//
+// Sizes come from the JS: --ar (aspect ratio), --nw (natural width: never
+// upscaled past it) and --lb-cap (measured caption height). min() goes through
+// unquote() because Ruby Sass 3.7 (GitHub Pages) treats min() as its own
+// function and fails on mixed units.
+// -----------------------------------------------------------------------------
+
+@mixin blog-lightbox {
+  .post-image a[href] { cursor: zoom-in; }
+
+  .lightbox {
+    --lb-pad: clamp(16px, 3vw, 40px);
+    --lb-side: 64px;   // room for the arrows on the sides
+    --lb-cap: 80px;    // caption height, measured by the JS
+    --ar: 1.6;
+    --nw: 1600px;
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: var(--lb-pad);
+    border: 0;
+    overflow: hidden;
+    color: var(--text);
+    background: rgba(var(--bg-rgb), .9);
+    -webkit-backdrop-filter: blur(16px) saturate(1.2);
+            backdrop-filter: blur(16px) saturate(1.2);
+    touch-action: pan-y pinch-zoom;
+  }
+  .lightbox[open] { display: grid; place-items: center; }
+  .lightbox::backdrop { background: transparent; }
+  .lightbox::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image: var(--grain);
+    background-size: 240px;
+    opacity: var(--grain-opacity);
+  }
+  .lightbox--fade[open] { animation: lightbox-in var(--dur-slow) var(--ease-out); }
+
+  .lightbox__figure { display: grid; gap: var(--sp-4); width: fit-content; margin: 0; }
+  .lightbox__img {
+    width: unquote("min(calc(100vw - 2 * (var(--lb-pad) + var(--lb-side))), calc((100svh - 2 * var(--lb-pad) - var(--lb-cap)) * var(--ar)), var(--nw))");
+    max-width: none;
+    height: auto;
+    aspect-ratio: var(--ar);
+    object-fit: cover;
+    border-radius: var(--r-md);
+    background: var(--surface-2);
+    box-shadow: var(--shadow);
+  }
+  .lightbox__caption {
+    contain: inline-size;
+    display: grid;
+    gap: var(--sp-2);
+  }
+  .lightbox__text {
+    font-family: var(--font-serif);
+    font-size: 1.125rem;
+    font-style: italic;
+    line-height: 1.4;
+    color: var(--text);
+  }
+  .lightbox__text:empty { display: none; }
+  .lightbox__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--sp-2) var(--sp-4);
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    color: var(--text-muted);
+  }
+  .lightbox__count { letter-spacing: .08em; }
+  .lightbox__count:empty { display: none; }
+  .lightbox__source { font-family: var(--font-sans); font-size: var(--fs-sm); }
+
+  .lightbox__btn {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid var(--line-strong);
+    background: var(--surface);
+    color: var(--text);
+    transition: color var(--dur-base) var(--ease), border-color var(--dur-base) var(--ease), translate var(--dur-base) var(--ease);
+  }
+  .lightbox__btn:hover { color: var(--accent-ink); border-color: var(--accent); }
+  .lightbox__btn[hidden] { display: none; }
+  .lightbox__btn .icon { width: 1.05rem; height: 1.05rem; }
+  .lightbox__close { top: var(--lb-pad); right: var(--lb-pad); }
+  .lightbox__nav { top: calc(50% - var(--lb-cap) / 2 - 22px); }
+  .lightbox__nav--prev { left: var(--lb-pad); }
+  .lightbox__nav--next { right: var(--lb-pad); }
+  .lightbox__nav--prev:hover { translate: -3px 0; }
+  .lightbox__nav--next:hover { translate: 3px 0; }
+
+  // The image flies from the post to the viewer (and back). Both snapshots stay
+  // in cover inside the animating box, rounded by the group.
+  ::view-transition-group(lightbox-photo) {
+    animation-duration: .6s;
+    animation-timing-function: var(--ease-out);
+    border-radius: var(--r-md);
+    overflow: clip;
+  }
+  ::view-transition-old(lightbox-photo),
+  ::view-transition-new(lightbox-photo) { height: 100%; object-fit: cover; overflow: clip; }
+  :root.is-viewing::view-transition-group(root),
+  :root.is-viewing::view-transition-old(root),
+  :root.is-viewing::view-transition-new(root) { animation-duration: .45s; }
+
+  @media (max-width: $bp-sm) {
+    .lightbox { --lb-side: 0px; }
+    .lightbox__nav { top: auto; bottom: var(--lb-pad); }
+    .lightbox__nav--prev { left: calc(50% - 52px); }
+    .lightbox__nav--next { right: calc(50% - 52px); }
+    .lightbox__img {
+      width: unquote("min(calc(100vw - 2 * var(--lb-pad)), calc((100svh - 2 * var(--lb-pad) - var(--lb-cap) - 64px) * var(--ar)), var(--nw))");
+    }
+  }
+}
+
+@keyframes lightbox-in { from { opacity: 0; } }

@@ -12,7 +12,7 @@ tags: css, scss, dark-theme, utility
 One of these days while I was preparing a dark version of a SCSS, I noticed this process could probably be automated with decent results. So I had the idea to make <a href="https://www.vitormach.dev/darkenizer" target="_blank">darkenizer</a>.
 
 <div class="post-image">
-    <a href="{{ site.baseurl }}/img/posts/darkenizer.png" target="_blank"><img src="{{ site.baseurl }}/img/posts/darkenizer.png"/></a>
+    <a href="{{ site.baseurl }}/img/posts/darkenizer.png" target="_blank"><img alt="The darkenizer page: a text box with sample CSS colour rules and a Darkenize! button" src="{{ site.baseurl }}/img/posts/darkenizer.png" width="839" height="460" decoding="async"/></a>
     <p class="post-image-caption">darkenizer screenshot</p>
 </div>
 

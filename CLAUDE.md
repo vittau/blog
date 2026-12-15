@@ -44,6 +44,7 @@ Validação visual sem navegador interativo: o Chrome headless já instalado ser
 - Há três variantes de coral com papéis distintos (`--accent` decorativo, `--accent-ink` para texto, `--accent-solid` para fundo). A tabela de contraste está em `DESIGN.md` §2.2. Não colapse as três em uma.
 - O tema escuro é um mixin (`dark-tokens`) incluído duas vezes; edite só ele.
 - **Em `rgba()` com alpha, use as variáveis Sass** (`rgba($c-primary, .3)`), não `rgba(var(--token), .3)`: o Sass do Jekyll não avalia `var()` dentro de `rgba()` e quebra o build.
+- **`url("…")` com aspas não pode ir direto numa custom property** (o Ruby Sass 3.7 recusa até `url("x.svg")`): guarde numa variável Sass e interpole (`--grain-ink-dark: #{$grain-url-dark};`). E `min()`/`max()` em propriedade normal passam por `unquote()`.
 - Ordem dos partials em `css/screen.scss`: `vendor/normalize` → `variables` (breakpoints) → `tokens` → `base` → `layout` → `modules`. Os módulos (`_sass/modules/`) definem mixins `blog-*` que `_modules.scss` inclui.
 
 **Fontes.** As mesmas do site principal, copiadas de lá para `fonts/`: Newsreader (500 e 400 itálica, estáticas), Geist e Geist Mono, subsets latin e latin-ext em `woff2`. O caminho é o `$font-dir` definido em `css/screen.scss` (`{{ site.baseurl }}/fonts`); o `@font-face` fica em `_sass/_tokens.scss` e o `unicode-range` faz o navegador baixar só o subset usado.
@@ -52,7 +53,7 @@ Validação visual sem navegador interativo: o Chrome headless já instalado ser
 
 **Ícones.** Um sprite inline, `_includes/icons.html`, para UI e redes sociais; todos monocromáticos com `currentColor`. O `<svg>` usa `.sprite` (`position:absolute; width:0; height:0`), **nunca `display:none`** — fora da render tree, símbolos com gradiente pintam vazio. **Não extraia para um `.svg` externo**: com `<use href="arquivo.svg#id">` o Chrome resolve o documento de forma assíncrona e falha de verdade.
 
-**JS.** `js/main.js` (~110 linhas, sem dependências): tema (com script bloqueante no `<head>` para não piscar), menu mobile, sombra da navbar e o reset do Disqus ao trocar de tema. Tudo degrada sem JS.
+**JS.** `js/main.js` (~300 linhas, sem dependências): tema (com script bloqueante no `<head>` para não piscar, e a troca em círculo por View Transition), menu mobile, sombra da navbar, o reset do Disqus ao trocar de tema e o visualizador das imagens dos posts (o mesmo do site principal; marcação em `_layouts/post.html`, estilo em `_sass/modules/lightbox/`). Tudo degrada sem JS.
 
 **Comentários (Disqus).** Em `_layouts/post.html`, shortname `vitor-machados-blog`. O Disqus escolhe claro/escuro pela **cor de texto herdada** em `#disqus_thread` no momento do load; por isso o CSS fixa `#disqus_thread { color: var(--text) }` e `js/main.js` chama `DISQUS.reset({reload:true, config: window.disqus_config})` quando o tema muda. Não há como reestilizar o iframe vivo. Para funcionar, o admin do Disqus precisa estar com o Color Scheme em **"Auto"**.
 
@@ -62,7 +63,7 @@ Validação visual sem navegador interativo: o Chrome headless já instalado ser
 
 **Analytics.** GA4 (`G-NSNV8ZR1NV`) inline em `_includes/head.html`.
 
-**Imagens.** `img/photo.webp` é o retrato usado no bloco do autor no rodapé (recortado em 4:5); `img/posts/` guarda as imagens dos posts. O `og:image` vem de `site.image` (`_config.yml`).
+**Imagens.** `img/photo.webp` é o retrato usado no bloco do autor no rodapé (recortado em 4:5); `img/posts/` guarda as imagens dos posts. O `og:image` vem de `site.image` (`_config.yml`). Toda imagem de post leva `alt`, `width`/`height` no **tamanho exibido** (natural, com altura limitada a 460px — não o natural: o CSS não usa `width: auto`, e é assim que o espaço fica reservado antes da imagem lazy carregar), `decoding="async"` e `loading="lazy"` (menos a primeira do post). Detalhes em `DESIGN.md` §3 e §6.
 
 **Conteúdo estático fora do Jekyll.** `other/` (arquivos de configuração de EQ) e `music/` (mp3) são copiados as-is pelo Jekyll; não compartilham nada com o tema.
 

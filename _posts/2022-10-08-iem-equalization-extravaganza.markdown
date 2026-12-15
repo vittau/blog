@@ -14,7 +14,7 @@ tags: audiophile, audio, music, iem, headphone, equalizer
 Audiophiles see <a href="https://en.wikipedia.org/wiki/In-ear_monitor" target="_blank">In-ear monitors (IEMs)</a> as an inexpensive way into audiophilia. Sure, with the recent rise of the "<a href="https://www.makeuseof.com/what-is-chi-fi/" target="_blank">chi-fi</a>" it has never been so cheap to have access to good sound quality. Still, a certain sound signature might not be to the tastes of everyone, not to mention different ears will literally hear things differently. In such cases, one has the possibility of applying equalization to change the signature of audio hardware.
 
 <div class="post-image">
-    <a href="{{ site.baseurl }}/img/posts/iem-dusk.jpg" target="_blank"><img src="{{ site.baseurl }}/img/posts/iem-dusk.jpg"/></a>
+    <a href="{{ site.baseurl }}/img/posts/iem-dusk.jpg" target="_blank"><img alt="Moondrop Blessing 2: Dusk in-ear monitors with a gold cable, resting on their case under purple and orange light" src="{{ site.baseurl }}/img/posts/iem-dusk.jpg" width="460" height="460" decoding="async"/></a>
     <p class="post-image-caption">The legendary <a href="https://www.flickr.com/photos/vitormach/52220783635/" target="_blank">Moondrop Blessing 2:Dusk</a></p>
 </div>
 
@@ -57,7 +57,7 @@ All of that is to say: different types of devices will aim for different types o
 For the remainder of this post, I will focus on IEMs. One of the most famous <strong>target response curves</strong> in the IEM world is the <a href="https://headphonesaddict.com/harman-curve/" target="_blank">Harman IE target</a> (<a href="https://www.aes.org/e-lib/browse.cfm?elib=19436" target="_blank">official paper</a>).
 
 <div class="post-image">
-    <a href="{{ site.baseurl }}/img/posts/harman-target.png" target="_blank"><img src="{{ site.baseurl }}/img/posts/harman-target.png"/></a>
+    <a href="{{ site.baseurl }}/img/posts/harman-target.png" target="_blank"><img alt="Graph of the Harman target response, in decibels across frequency, with an over-ear and an in-ear curve" src="{{ site.baseurl }}/img/posts/harman-target.png" width="747" height="371" loading="lazy" decoding="async"/></a>
     <p class="post-image-caption">The Harman target curve</p>
 </div>
 
@@ -101,7 +101,7 @@ If you're here, I assume you're reasonably familiar with the concept of <a href=
 Band equalizers have filters at specific, static frequencies. They usually provide the user with a simple interface containing multiple bands at certain set frequencies, and the user is able to increase or decrease the amplitude of the audio around each frequency. These are fine for some coarse corrections, but due to the fixed bands it's often not possible to execute corrections exactly as desired.
 
 <div class="post-image">
-    <a href="{{ site.baseurl }}/img/posts/fb2k-xnor-eq.png" target="_blank"><img src="{{ site.baseurl }}/img/posts/fb2k-xnor-eq.png"/></a>
+    <a href="{{ site.baseurl }}/img/posts/fb2k-xnor-eq.png" target="_blank"><img alt="foobar2000&#x27;s graphic equalizer with a row of band sliders, a few of them slightly boosted or cut" src="{{ site.baseurl }}/img/posts/fb2k-xnor-eq.png" width="671" height="394" loading="lazy" decoding="async"/></a>
     <p class="post-image-caption"><a href="https://www.foobar2000.org/components/view/foo_dsp_xgeq" target="_blank">xnor's band equalizer</a> for <a href="https://www.foobar2000.org/" target="_blank">foobar2000</a></p>
 </div>
 
@@ -112,7 +112,7 @@ For more precise corrections, we use parametric equalizers. I will leave it to t
 - • Gain: The amplitude at the center of the filter.
 
 <div class="post-image">
-    <a href="{{ site.baseurl }}/img/posts/q-values.png" target="_blank"><img src="{{ site.baseurl }}/img/posts/q-values.png"/></a>
+    <a href="{{ site.baseurl }}/img/posts/q-values.png" target="_blank"><img alt="Three bell-shaped equalizer filters at the same frequency, each with a different width" src="{{ site.baseurl }}/img/posts/q-values.png" width="923" height="460" loading="lazy" decoding="async"/></a>
     <p class="post-image-caption">Different Q values, image courtesy of <a href="https://wiki.jriver.com/index.php/Parametric_Equalizer" target="_blank">JRiver</a></p>
 </div>
 
@@ -137,7 +137,7 @@ We are now ready to go into the densest part of this whole thing, which is how I
 I'm not a huge fan of the Harman curve. It has too much bass for me, and I'm also quite sensitive to the 8KHz region, which is very prominent in the Harman curve. The new <a href="https://www.youtube.com/watch?v=RWzBw3XBn8c" target="_blank">Super 22 target curve</a> made by Super\* Review is much closer to my own personal tastes, and served as the basis for my own target curve.
 
 <div class="post-image">
-    <a href="{{ site.baseurl }}/img/posts/super22-target.png" target="_blank"><img src="{{ site.baseurl }}/img/posts/super22-target.png"/></a>
+    <a href="{{ site.baseurl }}/img/posts/super22-target.png" target="_blank"><img alt="The Super 22 target frequency response curve, plotted on squig.link" src="{{ site.baseurl }}/img/posts/super22-target.png" width="1064" height="460" loading="lazy" decoding="async"/></a>
     <p class="post-image-caption">Super22 target curve</p>
 </div>
 
@@ -149,7 +149,7 @@ The only things I have decided to change in the Super 22 curve were:
 Hence I came up with the VitorMach target:
 
 <div class="post-image">
-    <a href="{{ site.baseurl }}/img/posts/vitormach-target.png" target="_blank"><img src="{{ site.baseurl }}/img/posts/vitormach-target.png"/></a>
+    <a href="{{ site.baseurl }}/img/posts/vitormach-target.png" target="_blank"><img alt="The VitorMach target frequency response curve, plotted in CrinGraph" src="{{ site.baseurl }}/img/posts/vitormach-target.png" width="1064" height="460" loading="lazy" decoding="async"/></a>
     <p class="post-image-caption">VitorMach target curve</p>
 </div>
 
@@ -269,7 +269,7 @@ Obs.: I have manually added in values for 10Hz and 22.000KHz to make the edges o
 In REW, go to File > Import > Import frequency response. Choose your keypoints .txt file, and you should see this:
 
 <div class="post-image">
-    <a href="{{ site.baseurl }}/img/posts/rew-imported.png" target="_blank"><img src="{{ site.baseurl }}/img/posts/rew-imported.png"/></a>
+    <a href="{{ site.baseurl }}/img/posts/rew-imported.png" target="_blank"><img alt="Room EQ Wizard showing an imported frequency response curve in red" src="{{ site.baseurl }}/img/posts/rew-imported.png" width="662" height="460" loading="lazy" decoding="async"/></a>
     <p class="post-image-caption">Keypoints file imported in REW</p>
 </div>
 
@@ -278,7 +278,7 @@ Go in the Graph menu and choose one of the smoothing options to make the curve l
 With that done, go to File > Export > Export measurement as text. Make sure your options look like this:
 
 <div class="post-image">
-    <a href="{{ site.baseurl }}/img/posts/rew-export.png" target="_blank"><img src="{{ site.baseurl }}/img/posts/rew-export.png"/></a>
+    <a href="{{ site.baseurl }}/img/posts/rew-export.png" target="_blank"><img alt="Room EQ Wizard&#x27;s dialog for exporting a measurement as text" src="{{ site.baseurl }}/img/posts/rew-export.png" width="452" height="460" loading="lazy" decoding="async"/></a>
     <p class="post-image-caption">REW measurement export dialog</p>
 </div>
 
@@ -295,7 +295,7 @@ First, choose your IEM model in the Models tab. Hopefully it's been measured, bu
 Now, back to the Equalizer tab, and we are ready to hit the AutoEQ button. You should see something like this:
 
 <div class="post-image">
-    <a href="{{ site.baseurl }}/img/posts/squig-autoeq.png" target="_blank"><img src="{{ site.baseurl }}/img/posts/squig-autoeq.png"/></a>
+    <a href="{{ site.baseurl }}/img/posts/squig-autoeq.png" target="_blank"><img alt="Squiglink with the AutoEQ filters listed on the left and the original and equalized curves on the graph" src="{{ site.baseurl }}/img/posts/squig-autoeq.png" width="563" height="460" loading="lazy" decoding="async"/></a>
     <p class="post-image-caption">Squiglink's AutoEQ feature</p>
 </div>
 
@@ -308,7 +308,7 @@ Speaking of unreliability, I would try to avoid using aggressive (high gain) and
 You should end up with something like this after some tweaks on the treble region:
 
 <div class="post-image">
-    <a href="{{ site.baseurl }}/img/posts/squig-autoeq-adjusted.png" target="_blank"><img src="{{ site.baseurl }}/img/posts/squig-autoeq-adjusted.png"/></a>
+    <a href="{{ site.baseurl }}/img/posts/squig-autoeq-adjusted.png" target="_blank"><img alt="Squiglink after reducing the treble filters, with the equalized curve closer to the original in the high frequencies" src="{{ site.baseurl }}/img/posts/squig-autoeq-adjusted.png" width="563" height="460" loading="lazy" decoding="async"/></a>
     <p class="post-image-caption">A much less aggressive treble EQ</p>
 </div>
 
@@ -317,7 +317,7 @@ When you are ready, you can hit the "Export Graphic EQ (For Wavelet)" button if 
 As an added tip, you can hit this button to flatten one of the curves:
 
 <div class="post-image">
-    <a href="{{ site.baseurl }}/img/posts/squig-autoeq-flatten.png" target="_blank"><img src="{{ site.baseurl }}/img/posts/squig-autoeq-flatten.png"/></a>
+    <a href="{{ site.baseurl }}/img/posts/squig-autoeq-flatten.png" target="_blank"><img alt="Squiglink with the original curve flattened, and a red arrow pointing at the control that does it" src="{{ site.baseurl }}/img/posts/squig-autoeq-flatten.png" width="563" height="460" loading="lazy" decoding="async"/></a>
     <p class="post-image-caption">Original squig flattened</p>
 </div>
 

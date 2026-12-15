@@ -12,7 +12,7 @@ tags: games, dos, dangerous-dave, sdl, retro, steam-deck, c
 There are games you remember because they were good, and games you remember because of where you were when you played them. <a href="https://en.wikipedia.org/wiki/Dangerous_Dave" target="_blank">Dangerous Dave</a> is both for me. I played a lot of it as a kid, and then a lot of it again in high school, where it was one of the few games that ran on the school's machines and half the class had played it to death. Ask me about any level of it and I can probably still tell you where the fire is.
 
 <div class="post-image">
-    <a href="{{ site.baseurl }}/img/posts/dd-title.png" target="_blank"><img src="{{ site.baseurl }}/img/posts/dd-title.png"/></a>
+    <a href="{{ site.baseurl }}/img/posts/dd-title.png" target="_blank"><img alt="Dangerous Dave title screen: the flaming logo, &#x27;by John Romero, (c) 1990 Softdisk, Inc.&#x27;, and &#x27;Modernized by Vitor Machado&#x27; at the bottom" src="{{ site.baseurl }}/img/posts/dd-title.png" width="736" height="460" decoding="async"/></a>
     <p class="post-image-caption">The title screen, with one extra line at the bottom</p>
 </div>
 
@@ -33,7 +33,7 @@ The short version: it is one executable that reads the game's own resources, wit
 The viewport grows with the screen instead of stretching the picture, so a wide window shows you more of the level rather than a flattened one. Everything is scaled by whole numbers, so the pixels stay square and sharp, and a level narrower than the viewport is centered with black on the sides. `F5` (or the pause menu's `SCALING` row) switches to filling the whole screen, and the window is resizable.
 
 <div class="post-image">
-    <a href="{{ site.baseurl }}/img/posts/dd-level-2-wide.png" target="_blank"><img src="{{ site.baseurl }}/img/posts/dd-level-2-wide.png"/></a>
+    <a href="{{ site.baseurl }}/img/posts/dd-level-2-wide.png" target="_blank"><img alt="Level 2 of Dangerous Dave shown whole in a wide window: red brick walls, purple platforms, gems and the trophy" src="{{ site.baseurl }}/img/posts/dd-level-2-wide.png" width="1067" height="460" loading="lazy" decoding="async"/></a>
     <p class="post-image-caption">All of level 2, on a window wide enough to hold it. The original shows you 320 pixels of this</p>
 </div>
 
@@ -42,7 +42,7 @@ The viewport grows with the screen instead of stretching the picture, so a wide 
 `Escape` (or `Start` on a controller) opens it while playing: `V-SYNC`, an `FPS LIMIT` of 30/60/120/refresh/unlimited, the `MODE` (full screen or windowed), the `SCALING`, the `FILTERS` row, a `WARP` row that jumps straight to any level, and `QUIT`. Everything except `WARP` is kept between runs, in a `config.ini` in the system's per-user application folder. The game writes nothing next to itself, which matters on Windows and on macOS, where an installed app lives somewhere it isn't allowed to write.
 
 <div class="post-image">
-    <a href="{{ site.baseurl }}/img/posts/dd-pause-menu.png" target="_blank"><img src="{{ site.baseurl }}/img/posts/dd-pause-menu.png"/></a>
+    <a href="{{ site.baseurl }}/img/posts/dd-pause-menu.png" target="_blank"><img alt="The pause menu over level 1, listing V-Sync, FPS limit, mode, scaling, filters, warp and quit" src="{{ site.baseurl }}/img/posts/dd-pause-menu.png" width="736" height="460" loading="lazy" decoding="async"/></a>
     <p class="post-image-caption">The pause menu. Notice the colons, we'll get back to those</p>
 </div>
 
@@ -51,7 +51,7 @@ The viewport grows with the screen instead of stretching the picture, so a wide 
 The `FILTERS` row cycles through plain, scanlines, a port of <a href="http://www.slack.net/~ant/" target="_blank">Blargg's snes_ntsc</a> composite filter (rainbow fringing and color bleeding, exactly the things a TV did to the signal), or both. The NTSC palette table is built the first time you enable it, which is a visible pause of about a second, and it costs around 16 MB.
 
 <div class="post-image">
-    <a href="{{ site.baseurl }}/img/posts/dd-crt.png" target="_blank"><img src="{{ site.baseurl }}/img/posts/dd-crt.png"/></a>
+    <a href="{{ site.baseurl }}/img/posts/dd-crt.png" target="_blank"><img alt="Level 1 with the scanline filter: thin dark lines between every row of pixels" src="{{ site.baseurl }}/img/posts/dd-crt.png" width="736" height="460" loading="lazy" decoding="async"/></a>
     <p class="post-image-caption">Scanlines, at twice the source height, as if 320x200 were being shown on a 640x400 screen</p>
 </div>
 
@@ -64,12 +64,12 @@ This was the whole point, so it gets its own paragraph. The Deck's screen is 128
 All ten levels, all four bonus warp zones (each one the full original map), the intro, the ending screen and the sound effects, all decoded from the game's own data.
 
 <div class="post-image">
-    <a href="{{ site.baseurl }}/img/posts/dd-level-1.png" target="_blank"><img src="{{ site.baseurl }}/img/posts/dd-level-1.png"/></a>
+    <a href="{{ site.baseurl }}/img/posts/dd-level-1.png" target="_blank"><img alt="Level 1 of Dangerous Dave: Dave at the bottom left, red brick platforms, gems, the trophy and the exit door" src="{{ site.baseurl }}/img/posts/dd-level-1.png" width="736" height="460" loading="lazy" decoding="async"/></a>
     <p class="post-image-caption">Level 1, where everybody's journey starts</p>
 </div>
 
 <div class="post-image">
-    <a href="{{ site.baseurl }}/img/posts/dd-warp-zone.png" target="_blank"><img src="{{ site.baseurl }}/img/posts/dd-warp-zone.png"/></a>
+    <a href="{{ site.baseurl }}/img/posts/dd-warp-zone.png" target="_blank"><img alt="A warp zone level with blue walls and the message &#x27;Good work! Only 5 more to go!&#x27;" src="{{ site.baseurl }}/img/posts/dd-warp-zone.png" width="736" height="460" loading="lazy" decoding="async"/></a>
     <p class="post-image-caption">Back from a warp zone, and the game is judging you</p>
 </div>
 
@@ -84,7 +84,7 @@ A chunk can actually hold two levels, the main one on the left and a warp zone o
 The fun part of doing this is that you can *check* it. Render every cell of the `.ddt` back to its tile byte and compare it against the original chunk: it has to match everywhere. Then run the original in DOSBox next to your build and compare the pictures. That's how I found things like the tree corners being swapped (the tags `TR3` to `TR6` are not in the order you would guess), or a guard that I had missing on level 8.
 
 <div class="post-image">
-    <a href="{{ site.baseurl }}/img/posts/dd-level-6.png" target="_blank"><img src="{{ site.baseurl }}/img/posts/dd-level-6.png"/></a>
+    <a href="{{ site.baseurl }}/img/posts/dd-level-6.png" target="_blank"><img alt="Level 6 of Dangerous Dave: blue cavern walls, gems and the gun" src="{{ site.baseurl }}/img/posts/dd-level-6.png" width="736" height="460" loading="lazy" decoding="async"/></a>
     <p class="post-image-caption">Level 6, with the gun, the guards and the blue caverns</p>
 </div>
 
@@ -101,7 +101,7 @@ The intro, the ending and the warp corridor were authored as 320x200 pictures an
 The ending screen got the most attention, because it is the one people actually read. Its frame of grails is sized around the text rather than the window: the widest line and the block of lines, four pixels of air around them, rounded up to whole tiles and framed by one more on every side. The grails then walk their five animation frames in a wave around the box, each one a frame further along than its neighbor, instead of all of them glowing in step. And the box is centered on the *scene* between the two HUD bars, not on the framebuffer, because this is the one screen with no HUD on it and the framing is what makes it look centered rather than nine pixels low.
 
 <div class="post-image">
-    <a href="{{ site.baseurl }}/img/posts/dd-ending.png" target="_blank"><img src="{{ site.baseurl }}/img/posts/dd-ending.png"/></a>
+    <a href="{{ site.baseurl }}/img/posts/dd-ending.png" target="_blank"><img alt="The ending screen, framed by golden trophies, congratulating the player and pointing out the four warp zones on levels 5, 8, 9 and 10" src="{{ site.baseurl }}/img/posts/dd-ending.png" width="736" height="460" loading="lazy" decoding="async"/></a>
     <p class="post-image-caption">The ending, with the score you ended on and the grails traveling around the frame</p>
 </div>
 

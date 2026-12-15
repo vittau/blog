@@ -69,3 +69,34 @@ layout: default
     </div>
   </div>
 </article>
+
+{% comment %}
+  Image viewer for the post images, filled and opened by js/main.js. Without JS
+  the image links keep opening the file itself.
+{% endcomment %}
+{% if content contains 'post-image' %}
+<dialog class="lightbox" id="lightbox" aria-label="Image viewer">
+  <figure class="lightbox__figure">
+    <img class="lightbox__img" alt="">
+    <figcaption class="lightbox__caption" aria-live="polite">
+      <p class="lightbox__text"></p>
+      <p class="lightbox__meta">
+        <span class="lightbox__count"></span>
+        <a class="link-arrow lightbox__source" href="#" target="_blank" rel="noopener">
+          Open full size
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-out"></use></svg>
+        </a>
+      </p>
+    </figcaption>
+  </figure>
+  <button class="lightbox__btn lightbox__close" type="button" aria-label="Close" autofocus>
+    <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-close"></use></svg>
+  </button>
+  <button class="lightbox__btn lightbox__nav lightbox__nav--prev" type="button" aria-label="Previous image">
+    <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-left"></use></svg>
+  </button>
+  <button class="lightbox__btn lightbox__nav lightbox__nav--next" type="button" aria-label="Next image">
+    <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg>
+  </button>
+</dialog>
+{% endif %}

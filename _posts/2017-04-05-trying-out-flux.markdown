@@ -14,7 +14,7 @@ I decided to try <a href="https://justgetflux.com" target="_blank">f.lux</a> tod
 It's a neat little software that adjusts the <a href="https://en.wikipedia.org/wiki/Color_balance" target="_blank">white balance</a> of your monitor automatically according to your location and the time of the day. As such, you don't get that harsh blue tint that keeps you awake at night (seriously, it can affect your sleep).
 
 <div class="post-image">
-    <a href="{{ site.baseurl }}/img/posts/flux-shot.png" target="_blank"><img src="{{ site.baseurl }}/img/posts/flux-shot.png"/></a>
+    <a href="{{ site.baseurl }}/img/posts/flux-shot.png" target="_blank"><img alt="f.lux settings window: a slider from sunset to wake time, the earliest wake time set to 07:30 and a daylight curve below" src="{{ site.baseurl }}/img/posts/flux-shot.png" width="708" height="378" decoding="async"/></a>
     <p class="post-image-caption">f.lux beta screenshot</p>
 </div>
 

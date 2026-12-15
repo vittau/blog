@@ -32,6 +32,31 @@ body {
 }
 body.is-locked { overflow: hidden; }
 
+// Paper grain: a fixed layer behind all content (z-index -1 in the root stacking
+// context; the body background propagates to the canvas, so it sits below it).
+// Cards, images and code blocks have their own background and stay smooth: only
+// the "paper" has texture. No stylesheet may paint a background on <html>, or
+// the body background stops propagating and covers the grain.
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: var(--grain);
+  background-size: 240px;
+  opacity: var(--grain-opacity);
+}
+
+// Theme switch as a circle growing from the toggle (js/main.js): no default
+// crossfade, the new theme only shows inside the circle, and no CSS transitions
+// while it runs (they would animate from the old color inside the circle).
+:root.is-theming::view-transition-old(root),
+:root.is-theming::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+:root.is-theming *,
+:root.is-theming *::before,
+:root.is-theming *::after { transition: none !important; }
+
 ::selection { background: rgba($c-primary, .28); }
 
 :focus-visible {

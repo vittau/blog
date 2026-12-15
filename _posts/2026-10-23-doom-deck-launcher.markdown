@@ -14,7 +14,7 @@ Apparently, getting old games comfortable on a Steam Deck is becoming a recurrin
 That became <a href="https://doomdecklauncher.com/" target="_blank">DoomDeckLauncher</a>, or DDL. The name is fairly self-explanatory. I spent more time on the launcher than on naming it.
 
 <div class="post-image">
-    <a href="{{ '/img/posts/ddl-discover.png' | relative_url }}" target="_blank"><img src="{{ '/img/posts/ddl-discover.png' | relative_url }}" alt="DoomDeckLauncher Discover screen with categories and illustrated community mapset cards"/></a>
+    <a href="{{ '/img/posts/ddl-discover.png' | relative_url }}" target="_blank"><img src="{{ '/img/posts/ddl-discover.png' | relative_url }}" alt="DoomDeckLauncher Discover screen with categories and illustrated community mapset cards" width="736" height="460" decoding="async"/></a>
     <p class="post-image-caption">Discover, where choosing what to play is supposed to be the difficult part</p>
 </div>
 
@@ -39,7 +39,7 @@ Discover is a curated catalog, with categories for things like Cacowards, megawa
 The important part is behind the cards. Each entry has a recipe describing the files it needs, where to get them, their order, and the compatibility setting to use. DDL handles downloading and preparing those files instead of asking you to reconstruct a launch command from a forum post.
 
 <div class="post-image">
-    <a href="{{ '/img/posts/ddl-mapset-detail.png' | relative_url }}" target="_blank"><img src="{{ '/img/posts/ddl-mapset-detail.png' | relative_url }}" alt="Mapset detail screen showing artwork, description and mapset information" loading="lazy"/></a>
+    <a href="{{ '/img/posts/ddl-mapset-detail.png' | relative_url }}" target="_blank"><img src="{{ '/img/posts/ddl-mapset-detail.png' | relative_url }}" alt="Mapset detail screen showing artwork, description and mapset information" width="736" height="460" loading="lazy" decoding="async"/></a>
     <p class="post-image-caption">A mapset gets its own page, rather than just being a ZIP file you vaguely remember downloading</p>
 </div>
 
@@ -54,7 +54,7 @@ The base games can be played directly from Library, too. You don't have to insta
 For mapsets, profiles keep different setups and their saves apart. Difficulty and supported play options live in Play setup, along with the components and load order. Once you have it how you want it, Play uses that profile again without making you visit the settings every time.
 
 <div class="post-image">
-    <a href="{{ '/img/posts/ddl-play-setup.png' | relative_url }}" target="_blank"><img src="{{ '/img/posts/ddl-play-setup.png' | relative_url }}" alt="Play setup screen with difficulty, profile and component settings" loading="lazy"/></a>
+    <a href="{{ '/img/posts/ddl-play-setup.png' | relative_url }}" target="_blank"><img src="{{ '/img/posts/ddl-play-setup.png' | relative_url }}" alt="Play setup screen with difficulty, profile and component settings" width="736" height="460" loading="lazy" decoding="async"/></a>
     <p class="post-image-caption">The details are still there when you want them</p>
 </div>
 
@@ -67,7 +67,7 @@ DDL is written in Rust with <a href="https://slint.dev/" target="_blank">Slint</
 The visual direction is called Ember Cathedral, which explains the stained glass, warm metal and slightly excessive amount of framing. A DOOM launcher seemed like a reasonable place to allow some of that.
 
 <div class="post-image">
-    <a href="{{ '/img/posts/ddl-home.png' | relative_url }}" target="_blank"><img src="{{ '/img/posts/ddl-home.png' | relative_url }}" alt="DoomDeckLauncher Home screen with recently played mapsets" loading="lazy"/></a>
+    <a href="{{ '/img/posts/ddl-home.png' | relative_url }}" target="_blank"><img src="{{ '/img/posts/ddl-home.png' | relative_url }}" alt="DoomDeckLauncher Home screen with recently played mapsets" width="736" height="460" loading="lazy" decoding="async"/></a>
     <p class="post-image-caption">Home, for getting back to whatever was killing you last time</p>
 </div>
 

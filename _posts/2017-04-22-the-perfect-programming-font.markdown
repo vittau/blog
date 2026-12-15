@@ -28,7 +28,7 @@ I stumbled upon <a href="http://madmalik.github.io/mononoki/">mononoki</a>, an a
 I believe that's around the time when I found about <a href="https://en.wikipedia.org/wiki/Typographic_ligature" target="_blank">font ligatures</a>. What it does is merge multiple characters into one, useful to turn stuff like <i>==</i>, <i>&gt;=</i> and <i>=&lt;</i> that we use all the time into more pleasant-looking glyphs. So, the first ones I tried were <a href="https://github.com/tonsky/FiraCode" target="_blank">Fira Code</a> and <a href="http://larsenwork.com/monoid/" target="_blank">Monoid</a>. The problem is that, while the ligatures are pretty cool, for some reason I couldn't get myself into liking these fonts' styles.
 
 <div class="post-image">
-    <a href="{{ site.baseurl }}/img/posts/firacode.png" target="_blank"><img src="{{ site.baseurl }}/img/posts/firacode.png"/></a>
+    <a href="{{ site.baseurl }}/img/posts/firacode.png" target="_blank"><img alt="A grid of the words FIRA CODE and ligature samples such as not-equal, arrows and ++, in several colour schemes" src="{{ site.baseurl }}/img/posts/firacode.png" width="814" height="460" decoding="async"/></a>
     <p class="post-image-caption">Ligatures!</p>
 </div>
 
@@ -39,6 +39,6 @@ So, what am I using right now? I'm currently testing this font called <a href="h
 My conclusion to this topic is that there's no conclusion. Fonts are a very personal thing, people have different priorities and different aesthetics standards. So I encourage you to try out all these fonts and more to find the one that suits you the best. If you do, please report back in the comments!
 
 <div class="post-image">
-    <a href="{{ site.baseurl }}/img/posts/iosevka.png" target="_blank"><img src="{{ site.baseurl }}/img/posts/iosevka.png"/></a>
+    <a href="{{ site.baseurl }}/img/posts/iosevka.png" target="_blank"><img alt="Visual Studio Code editing an HTML blog post set in the Iosevka font, with the dark Hopscotch theme" src="{{ site.baseurl }}/img/posts/iosevka.png" width="751" height="460" loading="lazy" decoding="async"/></a>
     <p class="post-image-caption">Hopscotch + Iosevka in Visual Studio Code</p>
 </div>
